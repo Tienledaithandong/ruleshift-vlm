@@ -1,0 +1,20 @@
+{
+  "id": "tiennamlee/ruleshift-blink-sc-compact-cue-scientific-v1",
+  "title": "RuleShift BLINK SC Compact Cue Scientific v1",
+  "code_file": "run_blink_sc_compact_cue_scientific_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "tiennamlee/ruleshift-blink-sc-g2-source-v1",
+    "tiennamlee/ruleshift-blink-sc-compact-cue-scientific-code-v1",
+    "tiennamlee/ruleshift-qwen25-vl-7b-cc594898"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}
