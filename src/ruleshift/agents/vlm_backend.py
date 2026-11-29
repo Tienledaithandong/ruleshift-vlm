@@ -49,10 +49,20 @@ class ModelRequest:
     #: public cache; ``image_hash`` is the stable identity. ``compare=False``
     #: keeps dataclass equality from touching a NumPy array.
     image: Any | None = field(default=None, compare=False, repr=False)
+    #: Optional ordered image set for benchmarks whose examples contain more
+    #: than one image.  ``image`` remains the single-image compatibility path.
+    images: tuple[Any, ...] | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.input_mode not in ("text", "rgb"):
             raise ValueError(f"unsupported input_mode: {self.input_mode}")
+        if self.images is not None:
+            if self.image is not None:
+                raise ValueError("pass either image or images, not both")
+            if not self.images:
+                raise ValueError("images must not be empty")
+            if len(self.images) > 4:
+                raise ValueError("at most four images are supported")
 
     def fingerprint(self) -> str:
         """Hash every public factor that can change the correct response."""
@@ -101,6 +111,10 @@ def _flatten_rendered(rendered: Mapping[str, Any]) -> dict[str, Any]:
 def build_chat_messages(request: ModelRequest) -> list[dict]:
     """Build one user message, with the image beside the text when present."""
 
+    if request.images:
+        content: list[dict[str, Any]] = [{"type": "text", "text": request.prompt}]
+        content.extend({"type": "image", "image": image} for image in request.images)
+        return [{"role": "user", "content": content}]
     if request.image is None:
         return [{"role": "user", "content": request.prompt}]
     return [
@@ -306,11 +320,12 @@ class TransformersVLMBackend:
             )
         content: list[dict[str, Any]] = [{"type": "text", "text": request.prompt}]
         if self.input_mode == "rgb":
-            if request.image is None:
-                raise ValueError("RGB input mode requires request.image")
+            images = request.images if request.images is not None else ((request.image,) if request.image is not None else ())
+            if not images:
+                raise ValueError("RGB input mode requires request.image or request.images")
             from PIL import Image
 
-            content.append({"type": "image", "image": Image.fromarray(request.image)})
+            content.extend({"type": "image", "image": Image.fromarray(image)} for image in images)
         messages = [{"role": "user", "content": content}]
         rendered = self._processor.apply_chat_template(
             messages,
