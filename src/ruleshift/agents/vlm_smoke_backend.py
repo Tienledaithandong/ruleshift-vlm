@@ -140,10 +140,9 @@ class FrozenQwenBackend:
 
         content: list[dict[str, Any]] = [{"type": "text", "text": request.prompt}]
         if request.input_mode == "rgb":
-            images = request.images if request.images is not None else ((request.image,) if request.image is not None else ())
-            if not images:
+            if request.image is None:
                 raise ValueError("RGB request has no image")
-            content.extend({"type": "image", "image": Image.fromarray(image)} for image in images)
+            content.append({"type": "image", "image": Image.fromarray(request.image)})
         rendered = self._processor.apply_chat_template(
             [{"role": "user", "content": content}],
             tokenize=True,
@@ -237,15 +236,14 @@ class StubSmokeBackend:
     def generate(self, request: ModelRequest) -> ModelResponse:
         self.calls += 1
         if request.input_mode == "rgb":
-            images = request.images if request.images is not None else ((request.image,) if request.image is not None else ())
-            if not images:
+            if request.image is None:
                 raise ValueError("stub RGB request has no image")
             self.image_calls += 1
-            digest = hashlib.sha256()
-            for image in images:
-                digest.update(np.asarray(image, dtype=np.uint8).tobytes())
-            vision_sha = "sha256:" + digest.hexdigest()
-            vision_shape = [list(image.shape) for image in images]
+            image_hash = "sha256:" + hashlib.sha256(
+                np.asarray(request.image, dtype=np.uint8).tobytes()
+            ).hexdigest()
+            vision_sha = image_hash
+            vision_shape = list(request.image.shape)
             image_seen = True
         else:
             vision_sha = None

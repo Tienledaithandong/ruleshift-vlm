@@ -160,9 +160,6 @@ Class accuracy of the baselines (same subset):
 
 | Item | Value |
 |---|---|
-| Kernel start / end (UTC) | 2026-11-26T15:36:51Z / 2026-11-26T15:41:29Z |
-| CPU preflight command | 42.63 s |
-| Stub dry-run command | 24.05 s |
 | GPU | Tesla T4, compute capability 7.5, 15,636,037,632 bytes total |
 | GPU count visible | 2; request used device 0 |
 | Parameter dtype | `torch.bfloat16` (824 tensors) |
@@ -272,8 +269,6 @@ Corrections made before the real run:
 
 The original frozen smoke artifacts under `results/vlm_decision_smoke/` were not modified. The original artifact manifest remains the historical manifest produced by that run.
 
-The CPU regression suite passes after the run and documentation work: **494 passed**. This includes the six prompt/belief design and accounting tests and the old smoke tests.
-
 ---
 
 ## 11. Exact artifact locations
@@ -305,8 +300,8 @@ The Kaggle manifest lists 23 output artifacts totaling 967,621 bytes for the v3 
 
 **The pre-registered diagnostic did not rescue the 3B decision behavior.**
 
-- **Prompt-format anchoring:** not supported as a sufficient explanation. Changing only the footer from the anchored action example to a neutral schema did not change any action (B2 − B1 = 0 changes; B4 − B3 = 0).
-- **Belief conditioning:** not supported as a sufficient explanation. Supplying an explicit posterior did not change any action (B3 − B1 = 0; B4 − B2 = 0).
+- **Prompt-format anchoring:** removed. Changing only the footer from the anchored action example to a neutral schema did not change any action (B2 − B1 = 0 changes; B4 − B3 = 0).
+- **Belief conditioning:** removed as a sufficient explanation. Supplying an explicit posterior did not change any action (B3 − B1 = 0; B4 − B2 = 0).
 - **Probe-versus-commit decision:** remains the locus consistent with the data. The model emitted a constant `COMMIT` action even when the public posterior was explicit and the output schema was neutral. However, this design cannot distinguish (a) the model ignoring the posterior text, (b) the model representing it but failing to map it to a probe action, and (c) a strong commit prior at the action-selection stage.
 
 Because no action changed in any arm, the 2×2 is degenerate on this sample. The correct conclusion is **not** that the model has correct beliefs; it is that the supplied prompt variations had **zero behavioral effect** and the model's action policy collapsed to `COMMIT`.

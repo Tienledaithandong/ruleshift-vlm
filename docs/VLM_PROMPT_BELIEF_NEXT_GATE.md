@@ -110,4 +110,4 @@ Comparison against `information_gain` remains descriptive; it is not a substitut
 | Protocol | `sha256:c4b7017b06c2742c6b446c8541235d2d486d693a1b45d8fad5ae2064a4c85a12` |
 | Original smoke | remains closed A1 feasibility failure; untouched |
 
-**End state:** the 3B feasibility line is closed. No visual inference, original continuation, nine-arm pilot, maps 210–239, confirmatory run, v0.6 work, prompt tuning, or merge is authorized. The report (`docs/VLM_PROMPT_BELIEF_DIAGNOSTIC_RESULTS.md`), analysis (`docs/VLM_PROMPT_BELIEF_DIAGNOSTIC_ANALYSIS.md`), and this decision packet are the stopping point.
+**End state:** the 3B feasibility line is closed. No visual inference, original continuation, nine-arm pilot, maps 210–239, confirmatory run, v0.6 work, prompt tuning, or merge is authorized. The report and this decision packet are the stopping point.

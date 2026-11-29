@@ -189,5 +189,3 @@ The diagnostic answers its narrow question negatively for this 3B model:
 This is a stronger negative result than the original A1 alone because it includes matched format and belief controls, all of which are null. It is still a small, exposed development sample and must not be presented as confirmation.
 
 **The 3B feasibility line should be closed.** The next decision is whether to authorize a separately preregistered feasibility experiment with a stronger model. That decision is outside this experiment and is recorded in `docs/VLM_PROMPT_BELIEF_NEXT_GATE.md`.
-
-The factual run record, per-arm metrics, raw artifact paths, and hashes are in `docs/VLM_PROMPT_BELIEF_DIAGNOSTIC_RESULTS.md`.
